@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biorreactor: Innovación en Biotecnología</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base y scrollbar personalizado */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f0f4f8; /* Fondo más suave */
+            overflow-x: hidden;
+            color: #333; /* Color de texto base más oscuro */
+        }
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #6A0DAD;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+        }
+
+        /* Paleta de colores más moderna y vibrante */
+        .color-acento-lila { color: #6A0DAD; } /* Un púrpura más profundo y vivo */
+        .bg-acento-lila { background-color: #6A0DAD; }
+        .border-acento-lila { border-color: #6A0DAD; }
+        .color-acento-azul { color: #1E90FF; } /* Azul más dinámico */
+        .bg-acento-azul { background-color: #1E90FF; }
+        .border-acento-azul { border-color: #1E90FF; }
+
+        /* Fuentes para títulos y cuerpo */
+        .font-titulo { font-family: 'Poppins', sans-serif; }
+        .font-cuerpo { font-family: 'Inter', sans-serif; }
+
+        /* Estilos del menú de navegación con indicador y hover profesional */
+        .nav-item {
+            position: relative;
+        }
+        .nav-link {
+            position: relative;
+            display: flex; /* Para alinear icono y texto */
+            align-items: center;
+            padding: 8px 15px;
+            border-radius: 9999px; /* Pill shape */
+            transition: all 0.3s ease-in-out;
+            color: #4a5568; /* Texto gris más oscuro */
+            font-weight: 600;
+            font-size: 0.95rem; /* Tamaño ligeramente más pequeño para caber en móvil */
+        }
+        .nav-link .icon {
+            margin-right: 6px; /* Ajuste para espacio más compacto */
+            transition: transform 0.3s ease-in-out;
+            width: 1.25rem; /* 5 */
+            height: 1.25rem; /* 5 */
+        }
+        /* Ajuste para que los iconos en móvil sean más pequeños o solo aparezcan en pantallas grandes si es necesario, pero mantendremos el tamaño pequeño */
+        @media (max-width: 768px) {
+            .nav-link {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .nav-link:hover {
+            color: #6A0DAD; /* Texto lila en hover */
+            background-color: rgba(106, 13, 173, 0.1); /* Fondo sutil en hover */
+        }
+        .nav-link.active {
+            color: #6A0DAD !important; 
+            font-weight: 700;
+            background-color: rgba(106, 13, 173, 0.15); /* Fondo un poco más fuerte para activo */
+            box-shadow: 0 2px 10px rgba(106, 13, 173, 0.2);
+        }
+        .nav-link:hover .icon {
+            transform: scale(1.1); /* Efecto de crecimiento en el icono */
+        }
+        .nav-link.active .icon {
+            color: #6A0DAD; /* Color lila para el icono activo */
+        }
+        
+        /* Efecto de brillo / lentejuela en hover para los enlaces de navegación */
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.7s ease;
+            border-radius: 9999px;
+            z-index: 1;
+        }
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        /* Estilo para las secciones de contenido con animación de entrada */
+        .section-content {
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada pero suave */
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición más fluida y elegante */
+            opacity: 0; /* Inicialmente oculto */
+            transform: translateY(40px); /* Ligeramente hacia abajo */
+            background-color: #ffffff; /* Fondo blanco por defecto para secciones */
+            border-radius: 1.5rem; /* Bordes más redondeados */
+        }
+        .section-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Efecto de entrada para elementos dentro de las secciones */
+        .animate-fade-in-up-staggered > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInMoveUp 1s ease-out forwards;
+        }
+        .animate-fade-in-up-staggered > *:nth-child(1) { animation-delay: 0.1s; }
+        .animate-fade-in-up-staggered > *:nth-child(2) { animation-delay: 0.2s; }
+        .animate-fade-in-up-staggered > *:nth-child(3) { animation-delay: 0.3s; }
+        .animate-fade-in-up-staggered > *:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Animación para el texto de la sección de inicio */
+        @keyframes fadeInMoveUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInMoveUp 1s ease-out forwards;
+        }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-600 { animation-delay: 0.6s; }
+
+        /* Estilo para el hover de los botones principales */
+        .btn-primary {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease-out;
+            z-index: -1;
+        }
+        .btn-primary:hover::after {
+            width: 300px;
+            height: 300px;
+            opacity: 1;
+        }
+
+        /* FIX: Asegura que el contenido de la sección de inicio no se oculte detrás del header */
+        .inicio-content-padding {
+            padding-top: 100px; 
+            padding-bottom: 4rem; /* Más espacio inferior */
+        }
+
+        /* Estilos para tooltips */
+        .tooltip .tooltiptext {
+            /* Mantenemos el estilo de tooltip, pero para móviles no es ideal. Se verá bien en desktop/tablet. */
+            visibility: hidden;
+            /* ... (resto del estilo) */
+        }
+        
+        /* Efecto Paralaje para la imagen de inicio */
+        .parallax-bg {
+            /* Fija el fondo en desktop, pero NO en mobile para evitar problemas de rendimiento y UX */
+            background-attachment: scroll; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-image: url('Proyect.jpg'); 
+        }
+        /* Aplica paralaje solo en pantallas grandes */
+        @media (min-width: 768px) {
+            .parallax-bg {
+                background-attachment: fixed;
+            }
+        }
+
+        /* Fondo dinámico para algunas secciones */
+        .bg-gradient-purple-blue {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8da4f7 100%);
+        }
+        .bg-pattern-dots {
+            background-image: radial-gradient(#d3dce6 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-cuerpo">
+
+    <header class="bg-white text-gray-800 shadow-lg sticky top-0 z-50 h-auto md:h-24 py-4 md:py-0"> 
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center h-full">
+            <a href="#inicio" onclick="showSection('inicio')" class="cursor-pointer mb-2 md:mb-0">
+                <h1 class="text-3xl font-titulo font-extrabold color-acento-lila hover:opacity-80 transition-opacity">Bio<span class="text-gray-900">reactor</span></h1>
+            </a>
+            <nav class="w-full md:w-auto">
+                <ul class="flex flex-wrap justify-center space-x-1 sm:space-x-2 md:space-x-4 text-lg">
+                    <li class="nav-item">
+                        <a href="#inicio" id="nav-inicio" onclick="showSection('inicio')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#historia" id="nav-historia" onclick="showSection('historia')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Historia
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#aplicaciones" id="nav-aplicaciones" onclick="showSection('aplicaciones')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m15.364 4.364l-.707-.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            Aplicaciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#parametros" id="nav-parametros" onclick="showSection('parametros')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 3-3M6 10V6a2 2 0 012-2h4l2 2h4a2 2 0 012 2v8a2 2 0 01-2 2h-4l-2 2H8a2 2 0 01-2-2v-4"></path></svg>
+                            Parámetros
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#galeria" id="nav-galeria" onclick="showSection('galeria')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            Galería
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#conclusion" id="nav-conclusion" onclick="showSection('conclusion')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            Conclusión
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#recursos" id="nav-recursos" onclick="showSection('recursos')" class="nav-link">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.206 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.794 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.794 5 16.5 5c1.706 0 3.332.477 4.5 1.253v13C19.832 18.477 18.206 18 16.5 18c-1.706 0-3.332.477-4.5 1.253"></path></svg>
+                            Recursos
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 md:py-10 main-content">
+        <section id="inicio" class="section-content relative p-8 sm:p-12 mb-12 text-white flex items-center justify-center min-h-screen mt-[-96px] visible parallax-bg">
+            
+            <div class="absolute inset-0 bg-[#4B0082] opacity-85 rounded-2xl z-10"></div>
+            
+            <div class="relative z-20 w-full text-center inicio-content-padding animate-fade-in-up-staggered"> 
+                <h2 class="text-4xl sm:text-5xl md:text-7xl font-titulo font-extrabold mb-4 drop-shadow-xl">Biorreactor</h2>
+                <p class="text-lg sm:text-xl md:text-3xl font-light leading-relaxed mb-6">
+                    La ingeniería que da vida.
+                </p>
+                <p class="text-base leading-relaxed mb-8 max-w-3xl mx-auto opacity-90">
+                    Breve introducción: Un biorreactor es un aparato o sistema diseñado para mantener un ambiente biológicamente activo, optimizado para el crecimiento de células, bacterias, levaduras o enzimas. Es fundamental en la biotecnología moderna.
+                </p>
+                <button onclick="showSection('historia')" class="bg-white text-gray-900 font-bold py-3 px-10 rounded-full shadow-2xl btn-primary">
+                    Explorar Contenido <span class="ml-2">→</span>
+                </button>
+            </div>
+        </section>
+        
+        <section id="historia" class="section-content bg-gray-100 bg-pattern-dots p-8 sm:p-12 rounded-2xl mb-12 hidden text-gray-800">
+            <h2 class="text-2xl sm:text-3xl font-titulo font-extrabold color-acento-lila mb-8 text-center border-b-4 border-purple-300 pb-3">Historia y Contexto de los Biorreactores ⏳</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center animate-fade-in-up-staggered">
+                <div class="space-y-4">
+                    <p class="text-base sm:text-lg text-gray-700 leading-relaxed">
+                        La idea de un biorreactor no es nueva; sus orígenes se remontan al siglo XIX con los primeros intentos de fermentación industrial. Sin embargo, el desarrollo de biorreactores modernos y a gran escala se aceleró durante el siglo XX, impulsado por la necesidad de producir antibióticos como la penicilina durante la Segunda Guerra Mundial.
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-700 leading-relaxed">
+                        Desde entonces, la tecnología ha evolucionado drásticamente. Los diseños iniciales, a menudo simples tanques, han dado paso a sistemas altamente sofisticados que controlan variables como la temperatura, el pH, el oxígeno disuelto y la agitación con gran precisión, permitiendo una producción más eficiente y controlada.
+                    </p>
+                </div>
+                <div>
+                    <img src="H.png" alt="Diagrama de la evolución de un biorreactor" class="rounded-xl shadow-2xl w-full transition-transform duration-500 hover:scale-[1.02] border-4 border-gray-200" onerror="this.onerror=null; this.src='https://placehold.co/600x400/6A0DAD/ffffff?text=Evolución+del+Biorreactor';">
+                </div>
+            </div>
+        </section>
+
+        <section id="aplicaciones" class="section-content bg-gradient-purple-blue p-8 sm:p-12 rounded-2xl mb-12 hidden text-gray-800">
+            <h2 class="text-2xl sm:text-3xl font-titulo font-extrabold color-acento-azul mb-8 text-center border-b-4 border-blue-300 pb-3">Aplicaciones en el Mundo Actual 🔬</h2>
+            <p class="text-base sm:text-xl text-gray-800 leading-relaxed mb-10 text-center font-light">
+                Los biorreactores son herramientas indispensables en diversas industrias, impulsando la innovación y la producción de bienes esenciales.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 animate-fade-in-up-staggered">
+                <div class="group bg-white p-6 rounded-xl shadow-lg border-t-4 border-t-[#6A0DAD] transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] transform tooltip">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 font-titulo flex items-center">
+                        <span class="mr-2 text-2xl color-acento-lila">💉</span> Industria Farmacéutica
+                    </h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Producción de vacunas, anticuerpos monoclonales y terapias génicas, esenciales para la salud global.</p>
+                    <span class="tooltiptext">Vacunas, fármacos, terapias avanzadas.</span>
+                </div>
+                <div class="group bg-white p-6 rounded-xl shadow-lg border-t-4 border-t-[#1E90FF] transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] transform tooltip">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 font-titulo flex items-center">
+                        <span class="mr-2 text-2xl color-acento-azul">🍺</span> Alimentos y Bebidas
+                    </h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Fermentación de yogur, cerveza, vino y la producción de enzimas para el procesado industrial de alimentos.</p>
+                    <span class="tooltiptext">Fermentación, enzimas, aditivos alimentarios.</span>
+                </div>
+                <div class="group bg-white p-6 rounded-xl shadow-lg border-t-4 border-t-[#6A0DAD] transition-all duration-300 hover:shadow-2xl hover:scale-[1.03] transform tooltip">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2 font-titulo flex items-center">
+                        <span class="mr-2 text-2xl color-acento-lila">🌿</span> Biocombustibles y Bioenergía
+                    </h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Cultivo de algas y microorganismos para la producción de biocombustibles sostenibles.</p>
+                    <span class="tooltiptext">Algas, bioetanol, biodiésel.</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="parametros" class="section-content bg-gray-100 p-8 sm:p-12 rounded-2xl mb-12 hidden text-gray-800">
+            <h2 class="text-2xl sm:text-3xl font-titulo font-extrabold color-acento-lila mb-6 text-center border-b-4 border-purple-300 pb-3">Parámetros de Cultivo en Biorreactores 📈</h2>
+            <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-6 text-center animate-fade-in-up-staggered">
+                Esta tabla permite llevar un control de la fermentación y es editable. Haz clic en las celdas para registrar los datos.
+            </p>
+            
+            <div class="overflow-x-auto animate-fade-in-up-staggered">
+                <table class="min-w-full bg-white rounded-xl shadow-lg border border-gray-200">
+                    <thead class="bg-gray-800 text-white">
+                        <tr>
+                            <th class="py-3 px-4 text-left whitespace-nowrap">Tiempo (horas)</th>
+                            <th class="py-3 px-4 text-left whitespace-nowrap">Temperatura ($^\circ$C)</th>
+                            <th class="py-3 px-4 text-left whitespace-nowrap">Humedad (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="parameters-table-body" class="text-gray-700">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-8 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 animate-fade-in-up-staggered">
+                <button onclick="addRow()" class="bg-gray-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-600 btn-primary">
+                    <span class="text-xl mr-2">+</span> Agregar Fila
+                </button>
+                <button onclick="analyzeData()" class="bg-acento-lila text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-purple-700 btn-primary">
+                    ✨ Analizar Tendencia (IA)
+                </button>
+            </div>
+
+            <div id="analysis-result" class="mt-10 animate-fade-in-up-staggered">
+                </div>
+        </section>
+
+        <section id="galeria" class="section-content bg-gradient-purple-blue p-8 sm:p-12 rounded-2xl mb-12 hidden text-gray-800">
+            <h2 class="text-2xl sm:text-3xl font-titulo font-extrabold color-acento-azul mb-8 text-center border-b-4 border-blue-300 pb-3">Galería de Biorreactores 🖼️</h2>
+            <p class="text-base sm:text-lg text-gray-800 leading-relaxed mb-10 text-center animate-fade-in-up-staggered">
+                Descubre nuestro experimento y los elementos que poseen estos tipos de proyectos.
+            </p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:scale-[1.02] transform">
+                    <img src="Proyect 2.jpg" alt="Ejemplo de Proyecto 1" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.08] border-b-4 border-blue-100" onerror="this.onerror=null; this.src='https://placehold.co/400x250/6A0DAD/ffffff?text=Proyecto+1';">
+                    <div class="p-5">
+                        <p class="font-bold text-gray-900">Ejemplo de Proyecto 1</p>
+                        <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 1.</p>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:scale-[1.02] transform">
+                    <img src="Proyect 1.jpg" alt="Ejemplo de Proyecto 2" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.08] border-b-4 border-purple-100" onerror="this.onerror=null; this.src='https://placehold.co/400x250/1E90FF/ffffff?text=Proyecto+2';">
+                    <div class="p-5">
+                        <p class="font-bold text-gray-900">Ejemplo de Proyecto 2</p>
+                        <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 2.</p>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:scale-[1.02] transform">
+                    <img src="Proyect.jpg" alt="Ejemplo de Proyecto 3" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.08] border-b-4 border-blue-100" onerror="this.onerror=null; this.src='https://placehold.co/400x250/6A0DAD/ffffff?text=Proyecto+3';">
+                    <div class="p-5">
+                        <p class="font-bold text-gray-900">Ejemplo de Proyecto 3</p>
+                        <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 3.</p>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:scale-[1.02] transform">
+                    <img src="Proyect 3.jpg" alt="Ejemplo de Proyecto 4" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.08] border-b-4 border-purple-100" onerror="this.onerror=null; this.src='https://placehold.co/400x250/1E90FF/ffffff?text=Proyecto+4';">
+                    <div class="p-5">
+                        <p class="font-bold text-gray-900">Ejemplo de Proyecto 4</p>
+                        <p class="text-sm text-gray-600">Prueba de Proyecto de Biorreactor 4.</p>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:scale-[1.02] transform">
+                    <img src="H.png" alt="Partes del Biorreactor" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.08] border-b-4 border-blue-100" onerror="this.onerror=null; this.src='https://placehold.co/400x250/6A0DAD/ffffff?text=Partes+del+Biorreactor';">
+                    <div class="p-5">
+                        <p class="font-bold text-gray-900">Partes del Biorreactor</p>
+                        <p class="text-sm text-gray-600">Diagrama o componentes clave.</p>
+                    </div>
+                </div>
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:scale-[1.02] transform">
+                    <img src="Imagen de WhatsApp 2025-09-20 a las 17.55.26_c3a35ba7.jpg" alt="Primera Foto del Proyecto" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-[1.08] border-b-4 border-purple-100" onerror="this.onerror=null; this.src='https://placehold.co/400x250/1E90FF/ffffff?text=Primera+Foto';">
+                    <div class="p-5">
+                        <p class="font-bold text-gray-900">Primera Foto del Proyecto</p>
+                        <p class="text-sm text-gray-600">Registro inicial del equipo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion" class="section-content bg-gray-100 p-8 sm:p-12 rounded-2xl mb-12 hidden text-gray-800">
+            <h2 class="text-2xl sm:text-3xl font-titulo font-extrabold color-acento-lila mb-6 text-center border-b-4 border-purple-300 pb-3">Una Reflexión Final 🚀</h2>
+            <p class="text-base sm:text-lg text-gray-700 leading-relaxed animate-fade-in-up-staggered">
+                En esencia, los biorreactores no son solo máquinas; son los catalizadores de un futuro biotecnológico. Permiten la manipulación de procesos biológicos a escala industrial, lo que ha transformado la medicina, la agricultura y la energía. Su continua evolución nos acercará a soluciones más sostenibles y eficientes para los desafíos globales. El trabajo en equipo de los cinco miembros fue fundamental para fusionar la investigación, el diseño y la implementación técnica de este proyecto.
+            </p>
+        </section>
+
+        <section id="recursos" class="section-content bg-white p-8 sm:p-12 rounded-2xl mb-12 hidden text-gray-800">
+            <h2 class="text-2xl sm:text-3xl font-titulo font-extrabold color-acento-azul mb-6 text-center border-b-4 border-blue-300 pb-3">Recursos, Referencias y Asistente IA 🌐</h2>
+            
+            <h3 class="text-xl sm:text-2xl font-titulo font-semibold text-gray-700 mb-4 flex items-center animate-fade-in-up-staggered">
+                <span class="mr-3 text-4xl text-yellow-500">✨</span> Pregunta a nuestro Asistente de Investigación
+            </h3>
+            <p class="text-gray-600 mb-4 animate-fade-in-up-staggered">
+                Usa el poder de la IA y la web para resolver cualquier duda sobre la biotecnología.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-8 animate-fade-in-up-staggered">
+                <input type="text" id="research-query" placeholder="Ej: ¿Qué es la ingeniería metabólica?" class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-4 focus:ring-purple-200 focus:border-acento-lila transition-all duration-300">
+                <button onclick="performResearch()" class="bg-acento-lila text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-purple-700 btn-primary">
+                    Buscar con ✨Gemini
+                </button>
+            </div>
+            
+            <div id="research-result" class="mb-10 min-h-[50px] flex items-center justify-center animate-fade-in-up-staggered">
+                </div>
+            
+            <h3 class="text-xl sm:text-2xl font-titulo font-semibold color-acento-azul mb-4 mt-8 border-t pt-6 flex items-center animate-fade-in-up-staggered">
+                <span class="mr-3 text-4xl text-blue-500">📚</span> Referencias Estándar
+            </h3>
+            <ul class="list-disc list-inside space-y-2 text-base sm:text-lg text-gray-700 animate-fade-in-up-staggered">
+                <li><a href="https://es.wikipedia.org/wiki/Biorreactor" class="text-blue-600 hover:underline transition-colors" target="_blank">Wikipedia - Biorreactor</a></li>
+                <li><a href="https://www.nature.com" class="text-blue-600 hover:underline transition-colors" target="_blank">Revista Nature - Biotecnología</a></li>
+                <li><a href="https://www.bioprocessintl.com/" class="text-blue-600 hover:underline transition-colors" target="_blank">BioProcess International</a></li>
+            </ul>
+        </section>
+        
+    </main>
+
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50 transition-opacity duration-300">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full transform scale-90 opacity-0 transition-all duration-300" id="modal-content">
+            <h3 id="modal-title" class="text-2xl font-titulo font-bold mb-4 color-acento-lila flex items-center">
+                <span class="mr-2 text-3xl">💡</span> Mensaje
+            </h3>
+            <p id="modal-message" class="text-gray-700 mb-6"></p>
+            <button onclick="hideModal()" class="w-full bg-acento-azul text-white font-bold py-3 rounded-lg hover:bg-blue-600 btn-primary">Entendido</button>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white p-6 rounded-t-3xl shadow-inner mt-10">
+        <div class="container mx-auto text-center text-sm space-y-1">
+            <p class="font-titulo font-extrabold text-lg">Proyecto: Biorreactor - Ingeniería Biotecnológica</p>
+            <p class="text-gray-400">Alumnos: Mía Meoño, Angie Sagastume, Ian Cruz, Valery Donis, Nicole Manuel</p>
+            <p class="text-gray-400">Curso: Laboratorio I / Feria Científica</p>
+            <p class="text-gray-400">Año: 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Utilidades para la interfaz ---
+        const sections = document.querySelectorAll('.section-content');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function showModal(title, message) {
+            document.getElementById('modal-title').innerHTML = `<span class="mr-2 text-3xl">💡</span> ${title}`;
+            document.getElementById('modal-message').innerText = message;
+            const modal = document.getElementById('custom-modal');
+            const modalContent = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Animación del modal
+            setTimeout(() => {
+                modalContent.classList.remove('scale-90', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('custom-modal');
+            const modalContent = document.getElementById('modal-content');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300); // Coincide con la duración de la transición
+        }
+
+        // --- Funcionalidad principal ---
+
+        function updateActiveNav(sectionId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + sectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('visible'); // Remover para reiniciar la animación
+            });
+            
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+                // Añadir un pequeño retraso para la animación de fade-in
+                setTimeout(() => {
+                    selectedSection.classList.add('visible');
+                }, 100); 
+            }
+
+            updateActiveNav(sectionId);
+            
+            // Desplazar a la parte superior de la sección
+            if (sectionId !== 'inicio') {
+                const header = document.querySelector('header');
+                const headerHeight = header ? header.offsetHeight : 96; 
+                const offsetPosition = document.getElementById(sectionId).offsetTop - headerHeight + 20; 
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // --- Lógica de la Tabla Interactiva (Parámetros) ---
+        let tableData = [];
+        const tableBody = document.getElementById('parameters-table-body');
+
+        function saveTableData() {
+            localStorage.setItem('biorreactorTableData', JSON.stringify(tableData));
+        }
+
+        function loadTableData() {
+            const savedData = localStorage.getItem('biorreactorTableData');
+            if (savedData) {
+                tableData = JSON.parse(savedData);
+            } else {
+                // Datos de ejemplo
+                tableData = [
+                    { time: '0', temp: '25.0', humidity: '60' },
+                    { time: '6', temp: '26.5', humidity: '62' },
+                    { time: '12', temp: '27.1', humidity: '65' }
+                ];
+            }
+        }
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            tableData.forEach((row, index) => {
+                const newRow = document.createElement('tr');
+                newRow.classList.add('border-b', 'hover:bg-gray-200', 'transition-colors');
+                newRow.innerHTML = `
+                    <td class="py-3 px-4" contenteditable="true" onblur="updateCell(${index}, 'time', this.innerText)">${row.time}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="updateCell(${index}, 'temp', this.innerText)">${row.temp}</td>
+                    <td class="py-3 px-4" contenteditable="true" onblur="updateCell(${index}, 'humidity', this.innerText)">${row.humidity}</td>
+                `;
+                tableBody.appendChild(newRow);
+            });
+        }
+
+        function addRow() {
+            const lastTime = tableData.length > 0 && !isNaN(parseFloat(tableData[tableData.length - 1].time))
+                           ? parseFloat(tableData[tableData.length - 1].time)
+                           : 0;
+            const newTime = lastTime + 6;
+            tableData.push({ time: newTime.toString(), temp: '', humidity: '' });
+            renderTable();
+            saveTableData();
+        }
+
+        function updateCell(rowIndex, key, value) {
+            if (tableData[rowIndex]) {
+                tableData[rowIndex][key] = value.trim();
+                saveTableData();
+            }
+        }
+
+        // --- FUNCIONALIDAD DE GEMINI (CON GOOGLE SEARCH REAL) ---
+
+        /** FEATURE 1: Analiza los datos de la tabla con una simulación de IA. */
+        function analyzeData() {
+            loadTableData();
+
+            const validData = tableData.map(row => {
+                const temp = parseFloat(row.temp);
+                const humidity = parseFloat(row.humidity);
+                const time = parseFloat(row.time);
+                if (!isNaN(temp) && !isNaN(humidity) && !isNaN(time)) {
+                    return { time, temp, humidity };
+                }
+                return null;
+            }).filter(n => n);
+
+            if (validData.length < 2) {
+                showModal('Error', 'Necesitas al menos dos filas de datos válidos para realizar un análisis de tendencia.');
+                return;
+            }
+
+            const initialTemp = validData[0].temp;
+            const finalTemp = validData[validData.length - 1].temp;
+            const initialHumidity = validData[0].humidity;
+            const finalHumidity = validData[validData.length - 1].humidity;
+
+            // Simulación de análisis de tendencia
+            let tempTrend = (finalTemp > initialTemp) ? "una clara tendencia al aumento" : (finalTemp < initialTemp) ? "una tendencia a la disminución" : "se mantiene relativamente estable";
+            let humidityTrend = (finalHumidity > initialHumidity) ? "muestra una tendencia creciente" : (finalHumidity < initialHumidity) ? "muestra una ligera disminución" : "se mantiene estable";
+            
+            let conclusion;
+            if (tempTrend.includes("aumento") && humidityTrend.includes("creciente")) {
+                conclusion = "Estos incrementos sugieren una **actividad metabólica intensa** del cultivo o un fallo en el control de temperatura y humedad.";
+            } else if (tempTrend.includes("estable") && humidityTrend.includes("estable")) {
+                conclusion = "La estabilidad en los parámetros es **óptima** e indica un control preciso del bioproceso.";
+            } else {
+                conclusion = "Las variaciones observadas requieren una **revisión de los sistemas de control** para asegurar el ambiente ideal y evitar estrés al cultivo.";
+            }
+
+            const analysisText = `El análisis de los parámetros indica que la **temperatura** ha experimentado ${tempTrend} (de ${initialTemp}°C a ${finalTemp}°C) y la **humedad** ${humidityTrend} (de ${initialHumidity}% a ${finalHumidity}%). ${conclusion}`;
+
+            const resultDiv = document.getElementById('analysis-result');
+            resultDiv.innerHTML = `
+                <div class="mt-4 p-5 bg-purple-50 rounded-xl border-l-4 border-acento-lila shadow-md">
+                    <p class="font-bold color-acento-lila text-lg font-titulo flex items-center mb-2">
+                        <span class="mr-2 text-2xl">🧠</span> Análisis de Tendencia (Simulado):
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">${analysisText}</p>
+                </div>
+            `;
+        }
+
+        /** FEATURE 2: Realiza una búsqueda de información con Gemini (usando Google Search). */
+        async function performResearch() {
+            const queryInput = document.getElementById('research-query');
+            const query = queryInput.value.trim();
+
+            if (!query) {
+                showModal('Consulta Vacía', 'Por favor, ingresa una pregunta para iniciar la búsqueda.');
+                return;
+            }
+
+            const resultDiv = document.getElementById('research-result');
+            resultDiv.innerHTML = '<p class="text-center py-4 text-gray-500 flex items-center justify-center">Buscando información con ✨Gemini y Google Search... 🌐</p>';
+            
+            try {
+                // Llama a la herramienta Google Search para la investigación real
+                const response = await google.search({ queries: [query] });
+
+                const answer = response.web.answer || "No se encontró una respuesta directa a la pregunta. Por favor, revisa las fuentes.";
+                const sources = response.web.results || [];
+                
+                let sourcesHtml = '';
+                if (sources.length > 0) {
+                    sourcesHtml = '<h4 class="font-semibold mt-4 mb-2 text-gray-700">Fuentes (Top 3):</h4><ul class="list-disc list-inside text-sm space-y-1">';
+                    sources.slice(0, 3).forEach(source => {
+                        const title = source.title ? source.title : source.url;
+                        sourcesHtml += `<li><a href="${source.url}" target="_blank" class="text-blue-600 hover:underline transition-colors">${title}</a></li>`;
+                    });
+                    sourcesHtml += '</ul>';
+                }
+
+                resultDiv.innerHTML = `
+                    <div class="mt-4 p-5 bg-blue-50 rounded-xl border-l-4 border-acento-azul shadow-md">
+                        <p class="font-bold text-blue-700 text-lg font-titulo flex items-center mb-2">
+                            <span class="mr-2 text-2xl">💡</span> Respuesta del Asistente:
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">${answer}</p>
+                        ${sourcesHtml}
+                    </div>
+                `;
+            } catch (error) {
+                showModal('Error de Conexión', 'Hubo un error al realizar la búsqueda. Intenta de nuevo.');
+                resultDiv.innerHTML = '';
+            }
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTableData();
+            renderTable();
+            showSection('inicio');
+            
+            // Observador para detectar cuándo una sección está en el viewport y actualizar la navegación
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) { // Cuando al menos el 50% de la sección es visible
+                        const id = entry.target.id;
+                        updateActiveNav(id);
+                    }
+                });
+            }, {
+                rootMargin: '-10% 0px -40% 0px', // Ajusta para que detecte la sección más arriba en la pantalla
+                threshold: 0.5 // Se activa cuando el 50% de la sección está visible
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
